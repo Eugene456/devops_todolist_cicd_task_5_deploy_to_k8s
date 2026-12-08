@@ -46,31 +46,30 @@ jobs:
       with:
         cluster_name: todoapp-cluster
         config: ./cluster.yml
-
     - name: Helm Dry Run
       run: |
-        helm install --dry-run --atomic  --wait --timeout 1800s --debug todoapp ./todoapp-*.tgz  \
-         -f ${{ inputs.helm-values-path }} \
-         --set mysql.secrets.MYSQL_ROOT_PASSWORD="${{ secrets.MYSQL_ROOT_PASSWORD }}" \
-         --set mysql.secrets.MYSQL_USER="${{ secrets.MYSQL_USER }}" \
-         --set mysql.secrets.MYSQL_PASSWORD="${{ secrets.MYSQL_PASSWORD }}" \
-         --set todoapp.secrets.SECRET_KEY="${{ secrets.SECRET_KEY }}" \
-         --set todoapp.secrets.DB_NAME="${{ secrets.DB_NAME }}" \
-         --set todoapp.secrets.DB_USER="${{ secrets.DB_USER }}" \
-         --set todoapp.secrets.DB_PASSWORD="${{ secrets.DB_PASSWORD }}" \
-         --set todoapp.image.repository="${{ secrets.DOCKERHUB_USERNAME }}/todoapp" \
-         --set todoapp.image.tag="${{ inputs.version }}"
+        helm install --dry-run --atomic --wait --timeout 1800s --debug todoapp ./todoapp-*.tgz \
+          -f ${{ inputs.helm-values-path }} \
+          --set mysql.secrets.MYSQL_ROOT_PASSWORD="${{ secrets.MYSQL_ROOT_PASSWORD }}" \
+          --set mysql.secrets.MYSQL_USER="${{ secrets.MYSQL_USER }}" \
+          --set mysql.secrets.MYSQL_PASSWORD="${{ secrets.MYSQL_PASSWORD }}" \
+          --set todoapp.secrets.SECRET_KEY="${{ secrets.SECRET_KEY }}" \
+          --set todoapp.secrets.DB_NAME="${{ secrets.DB_NAME }}" \
+          --set todoapp.secrets.DB_USER="${{ secrets.DB_USER }}" \
+          --set todoapp.secrets.DB_PASSWORD="${{ secrets.DB_PASSWORD }}" \
+          --set todoapp.image.repository="${{ secrets.DOCKERHUB_USERNAME }}/todoapp" \
+          --set todoapp.image.tag="${{ inputs.version }}"
 
     - name: Deploy Helm
       run: |
-        helm upgrade --install --atomic  --wait --timeout 1800s --debug todoapp ./todoapp-*.tgz  \
-         -f ${{ inputs.helm-values-path }} \
-         --set mysql.secrets.MYSQL_ROOT_PASSWORD="${{ secrets.MYSQL_ROOT_PASSWORD }}" \
-         --set mysql.secrets.MYSQL_USER="${{ secrets.MYSQL_USER }}" \
-         --set mysql.secrets.MYSQL_PASSWORD="${{ secrets.MYSQL_PASSWORD }}" \
-         --set todoapp.secrets.SECRET_KEY="${{ secrets.SECRET_KEY }}" \
-         --set todoapp.secrets.DB_NAME="${{ secrets.DB_NAME }}" \
-         --set todoapp.secrets.DB_USER="${{ secrets.DB_USER }}" \
-         --set todoapp.secrets.DB_PASSWORD="${{ secrets.DB_PASSWORD }}" \
-         --set todoapp.image.repository="${{ secrets.DOCKERHUB_USERNAME }}/todoapp" \
-         --set todoapp.image.tag="${{ inputs.version }}"
+        helm upgrade --install --atomic --wait --timeout 1800s --debug todoapp ./todoapp-*.tgz \
+          -f ${{ inputs.helm-values-path }} \
+          --set mysql.secrets.MYSQL_ROOT_PASSWORD="${{ secrets.MYSQL_ROOT_PASSWORD }}" \
+          --set mysql.secrets.MYSQL_USER="${{ secrets.MYSQL_USER }}" \
+          --set mysql.secrets.MYSQL_PASSWORD="${{ secrets.MYSQL_PASSWORD }}" \
+          --set todoapp.secrets.SECRET_KEY="${{ secrets.SECRET_KEY }}" \
+          --set todoapp.secrets.DB_NAME="${{ secrets.DB_NAME }}" \
+          --set todoapp.secrets.DB_USER="${{ secrets.DB_USER }}" \
+          --set todoapp.secrets.DB_PASSWORD="${{ secrets.DB_PASSWORD }}" \
+          --set todoapp.image.repository="${{ secrets.DOCKERHUB_USERNAME }}/todoapp" \
+          --set todoapp.image.tag="${{ inputs.version }}"
