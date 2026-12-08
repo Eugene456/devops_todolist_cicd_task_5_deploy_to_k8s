@@ -9,7 +9,7 @@ on:
     branches: ["main"]
 
 env:
-  PythonVersion: 3.8
+  PythonVersion: 3.13
   DockerImageName: todoapp
 
 jobs:
@@ -23,7 +23,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up Python ${{ env.PythonVersion }}
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ env.PythonVersion }}
 
